@@ -5,7 +5,7 @@ import { DARK, PAPER, airEdge } from './edge.js';
 const html = document.documentElement;
 const $ = (s) => document.querySelector(s);
 const bar = $('.part-nav');
-const links = new Map([...bar.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+const links = new Map([...bar.querySelectorAll('a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
 const lens = $('.part-lens'), bench = $('.part-bench'), hbn = $('.part-hbn'), close = $('.part-close');
 const stage = lens.querySelector('.stage'), bloom = $('#bloom'), sheet = $('#paper');
 const benchStage = bench.querySelector('.pb-stage'), benchPage = bench.querySelector('.pb-page');
