@@ -272,6 +272,7 @@ export function label(g, text, x, y, { align = 'left', alpha = 1, size = 17, col
 
 /** A label held off a point by a hairline. */
 export function callout(g, text, from, to, alpha, size) {
+  to = [to[0], Math.max(to[1], size * 1.1)];
   if (alpha <= 0) return;
   g.save(); g.globalAlpha = alpha; g.strokeStyle = INK; g.lineWidth = 1;
   g.beginPath(); g.moveTo(from[0], from[1]); g.lineTo(to[0], to[1]); g.stroke(); g.restore();
