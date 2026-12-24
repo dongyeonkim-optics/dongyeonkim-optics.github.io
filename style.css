@@ -360,7 +360,7 @@ body { color: var(--ink); font: 400 1.125rem/1.4 'STIX Two Text', 'STIXGeneral',
 .part-lens { background: var(--room); }
 .part-lens ::selection { background: var(--ink); color: #000; }
 .jmark { display: block; height: 0; }
-html:not(.live) .part-lens { padding-top: 56px; }
+html:not(.live) .part-lens { padding-top: calc(var(--nav) + 8px); }
 html:not(.live) .part-lens #paper { display: none; }
 /* Phones with a collapsing toolbar: a pinned stage is 100svh, so a strip shows under it. The stage
    casts its current colour (--under, set by site.js) into that strip. On desktops the strip is 0. */
@@ -383,8 +383,60 @@ html:not(.live) .part-lens #paper { display: none; }
 .live .part-close:not(.static) .still { display: none; }
 .live .part-close:not(.static) .mark { position: absolute; top: 280vh; top: 280lvh; }
 
+/* ---------- navigation: always there, plain, on a backing the colour of the page under it ---------- */
+:root { --nav: calc(48px + env(safe-area-inset-top, 0px)); }
+.part-nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav); display: flex; align-items: flex-end; justify-content: flex-end;
+  padding-block: 0 2px; mix-blend-mode: normal; background: #000; color: #ece7dc; }
+.part-nav a { min-height: 44px; padding-block: 12px; white-space: nowrap; }
+.part-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
+@media (max-width: 500px) { .part-nav ul { flex: 1; flex-wrap: nowrap; } }
+/* Without the moving version, links and focus stop below the bar. */
+html:not(.live) { scroll-padding-top: var(--nav); }
+/* Pinned stages start under the bar, so nothing in a scene is ever behind it. */
+.live .part-lens .stage, .live .part-bench .pb-stage, .live .part-hbn .hbn-stage, .live .part-close .stage {
+  top: var(--nav); height: calc(100vh - var(--nav)); height: calc(100svh - var(--nav)); }
+@media screen { .part-close .page { padding-top: calc(var(--nav) + clamp(24px, 6vh, 72px)); } }
+
+/* ---------- contact ---------- */
+.part-close .beat .addr { display: grid; grid-template-columns: max(4.4rem, 2.3em) auto; justify-content: start; align-items: baseline; margin-top: 0.35em; line-height: 1.3; }
+.part-close .beat .addr .label { display: block; font-size: max(0.95rem, 0.5em); color: var(--dim); }
+.part-close .beat .mail { margin: 0; padding-block: 3px; font-size: 1.15em; white-space: nowrap; overflow-wrap: normal; }
+.part-close .masthead .label { color: var(--soft); margin-right: 0.45em; }
+.part-close .masthead li { white-space: nowrap; }
+@media (max-width: 500px) {
+  .part-close .beat .mail { font-size: min(1.1em, 5.9vw); }
+  .part-close .masthead li { white-space: normal; }
+  .part-close .masthead li:has(.address) { flex-basis: 100%; }
+  .part-close .masthead a { white-space: nowrap; }
+}
+/* A phone held sideways: the contact block has little room under the ray. */
+@media (max-height: 520px) and (min-aspect-ratio: 85/100) {
+  .part-close.is-live .beat:has(.addr) { top: 54%; font-size: 1.05rem; line-height: 1.25; width: min(36em, calc(100% - 2 * var(--edge))); }
+  .part-close.is-live .beat:has(.addr) .addr { margin-top: 0.1em; }
+  .part-close.is-live .beat:has(.addr) .mail { padding-block: 1px; }
+  .part-close.is-live .beat:has(.addr) .elsewhere { margin-top: 0; }
+  .part-close.is-live .beat:has(.addr) .elsewhere a { padding-block: 4px; }
+}
+
+/* Short screens lose 48px to the bar: tighten the two scenes that filled them to the edge. */
+@media (max-aspect-ratio: 85/100) and (max-height: 720px) {
+  .part-hbn.live .hbn-beat p { line-height: 1.28; }
+  .part-hbn.live [data-beat='defect'] { top: 54%; }
+  .part-hbn.live [data-beat='calc'] { top: calc(46.5% + 176px); }
+  .part-hbn.live .hbn-graph { top: 5%; width: min(92vw, 30vh * 1.52); }
+  .part-hbn.live [data-beat='calc'] .big { font-size: 1.5em; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 85/100) {
+  .live .part-lens .words { line-height: 1.24; }
+  .part-hbn.live [data-beat='calc'] { top: 5%; }
+  .part-hbn.live .hbn-graph { width: min(31vw, 40vh); bottom: 4%; }
+  .part-hbn.live .hbn-ruler { bottom: 2%; background: var(--paper); }
+  .part-hbn.live .hbn-ruler svg { height: 92px; }
+}
+
 @media print {
   :root { color-scheme: light; }
+  .part-close .masthead .resume { display: none; }
   html, body { background: #fff; }
   .part-nav, .part-lens, .part-bench, .part-hbn { display: none !important; }
   /* One Letter page, with the entry the join adds. */
