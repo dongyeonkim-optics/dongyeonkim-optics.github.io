@@ -3,457 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Dongyeon (Tyler) Kim: optical engineering undergraduate at Rose-Hulman working toward quantum sensing and photonics. Research, projects and labs.">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Dongyeon Kim Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
-<style>
-/* Layout: academic single column, hero = name + hBN lattice, visible-spectrum ruler as the one bold element, skill-filtered evidence cards */
-:root {
-  --bg: #F5F6F8;
-  --surface: #FFFFFF;
-  --tint: #EEF1F5;
-  --fg: #141922;
-  --muted: #586172;
-  --line: #DADFE6;
-  --accent: #2442C4;
-  --accent-soft: #E3E9FB;
-  --boron: #A3ABB9;
-  --nitrogen: #2B3341;
-  --red: #E0362C;
-  --green: #17A34A;
-  --blue: #3657F5;
-  --spectrum: linear-gradient(90deg, #6E1BD0 0%, #3D2DFF 10%, #1E6BFF 22%, #00A8E0 31%, #12B85A 42%, #7CCB00 53%, #F0CF00 60%, #FF9A16 67%, #FF4B1E 77%, #D2001C 90%, #7E0012 100%);
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  color-scheme: light; /* light-only by choice: same look in every viewer theme */
-}
-
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
-a { color: var(--accent); text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.mono { font-family: var(--font-mono); }
-.kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.2; }
-h3 { font-size: 1.2rem; line-height: 1.3; }
-p { margin: 0; }
-
-/* nav */
-.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 20px; }
-.nav .who { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--fg); text-decoration: none; }
-.nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
-.nav ul a { color: var(--muted); text-decoration: none; }
-.nav ul a:hover { color: var(--fg); }
-
-/* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: 40px 28px; }
-.hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.6rem); line-height: 1.05; letter-spacing: -0.01em; }
-.hero .role { margin-top: 12px; font-size: 1.05rem; color: var(--muted); }
-.hero .lede { margin-top: 20px; max-width: 34em; font-size: 1.08rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; font-size: 14px; font-weight: 500; }
-.btn:hover { border-color: var(--muted); }
-.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.figure { margin: 0; min-width: 0; }
-.lattice { display: block; width: 100%; aspect-ratio: 4 / 3; max-width: 100%;
-  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 55%, transparent 100%);
-          mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 55%, transparent 100%); }
-.figure figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-
-/* spectrum ruler */
-.ruler { padding-block: 8px 4px; }
-.ruler .bar { height: 10px; border-radius: 2px; background: var(--spectrum); }
-.ruler .ticks { position: relative; height: 20px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.ruler .ticks span { position: absolute; top: 4px; transform: translateX(-50%); }
-.ruler .ticks span::before { content: ""; position: absolute; left: 50%; top: -8px; width: 1px; height: 6px; background: var(--muted); }
-.ruler .ticks span:first-child { transform: none; }
-.ruler .ticks span:first-child::before { left: 0; }
-.ruler .ticks span:last-child { transform: translateX(-100%); }
-.ruler .ticks span:last-child::before { left: auto; right: 0; }
-
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 28px; margin: 28px 0 0; padding: 0; }
-.facts div { min-width: 0; }
-.facts dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.facts dd { margin: 4px 0 0; font-size: 15px; font-weight: 500; }
-
-section { padding-block: 64px 0; }
-.sec-head { display: grid; gap: 8px; margin-bottom: 24px; max-width: 46em; }
-.sec-head p.sub { color: var(--muted); }
-
-/* research */
-.research { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; }
-.paper { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: grid; gap: 16px; }
-.cite { font-size: 15px; }
-.cite em { font-style: italic; }
-.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
-.numbers .v { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-.numbers .l { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.side { display: grid; gap: 14px; align-content: start; padding: 4px 0; }
-.side dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.side dd { margin: 3px 0 0; font-size: 15px; }
-.side dl { margin: 0; display: grid; gap: 14px; }
-
-/* filter */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.chip { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
-.chip .n { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.chip[aria-pressed="true"] .n { color: var(--bg); opacity: 0.7; }
-.status { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
-
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.meta span + span::before { content: "·"; margin-right: 10px; }
-.glyph { flex: none; width: 72px; height: 44px; color: var(--fg); }
-.glyph svg { display: block; width: 72px; height: 44px; }
-.card p.desc { font-size: 15px; }
-.result { font-family: var(--font-mono); font-size: 13px; line-height: 1.6; background: var(--tint); border-radius: 6px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
-.result sup, .numbers sup { font-size: 0.7em; }
-.snag { font-size: 14px; color: var(--muted); }
-.snag b { color: var(--fg); font-weight: 600; }
-.card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.tags li { font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
-.card-foot a { font-size: 14px; font-weight: 500; }
-.g-spec { position: relative; width: 72px; height: 44px; }
-.g-spec::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 12px; border-radius: 2px; background: var(--spectrum); }
-.g-spec span { position: absolute; top: 9px; width: 2px; height: 26px; margin-left: -1px; background: var(--fg); }
-.g-lin { width: 72px; height: 44px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 2px 7px); opacity: 0.75;
-  -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 50%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 50% 60% at 50% 50%, #000 40%, transparent 100%); }
-
-/* experience */
-.timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.timeline li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
-.timeline .yr { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
-.timeline .role { font-weight: 600; }
-.timeline .org { color: var(--muted); font-size: 14.5px; }
-.timeline .what { margin-top: 4px; font-size: 15px; }
-.tools { margin-top: 24px; font-size: 15px; }
-.tools b { font-weight: 600; }
-
-footer { margin-top: 72px; border-top: 1px solid var(--line); }
-footer .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 28px 40px; font-size: 14px; color: var(--muted); }
-.mail { display: inline-flex; align-items: center; gap: 8px; }
-.mail code { font-family: var(--font-mono); color: var(--fg); user-select: all; }
-.copy { font: inherit; font-size: 13px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
-
-@media (max-width: 860px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 24px 16px; }
-  .figure { order: -1; max-width: 420px; }
-  .research { grid-template-columns: minmax(0, 1fr); }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 680px) {
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .numbers { grid-template-columns: minmax(0, 1fr); }
-  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .nav ul { gap: 14px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .card { transition: border-color 0.15s ease; }
-  .card:hover { border-color: var(--muted); }
-}
-</style>
+<title>Dongyeon (Tyler) Kim</title>
+<meta name="description" content="I am an undergraduate in optical engineering at Rose-Hulman Institute of Technology.">
+<link rel="canonical" href="https://dongyeontylerkim.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dongyeon (Tyler) Kim">
+<meta property="og:description" content="I am an undergraduate in optical engineering at Rose-Hulman Institute of Technology.">
+<meta property="og:url" content="https://dongyeontylerkim.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f3ec'/%3E%3Ctext x='16' y='22' font-family='Times New Roman,Times,serif' font-size='18' text-anchor='middle' fill='%231c1a17'%3EDK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="katex.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="wrap">
-  <nav class="nav" aria-label="Main">
-    <a class="who" href="#top">Dongyeon (Tyler) Kim</a>
-    <ul>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#work">Projects &amp; labs</a></li>
-      <li><a href="#experience">Experience</a></li>
-    </ul>
-  </nav>
-
-  <header class="hero" id="top">
-    <div>
-      <p class="kicker">Optical Engineering · Rose-Hulman Institute of Technology</p>
-      <h1 style="margin-top:12px">Dongyeon (Tyler) Kim</h1>
-      <p class="role">Undergraduate working toward quantum sensing and photonics</p>
-      <p class="lede">I calculate how spin defects in atom-thin boron nitride respond to strain, and I build and test optical systems on the bench: lenses, spectrometers and interferometers. Each project below lists what I measured and what went wrong along the way.</p>
-      <div class="actions">
-        <a class="btn primary" href="#work">See projects and labs</a>
-        <a class="btn" href="https://github.com/dongyeonkim-optics" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn" href="https://www.linkedin.com/in/dongyeon-kim-3a9541383/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-    </div>
-    <figure class="figure">
-      <canvas class="lattice" id="lattice" role="img" aria-label="Schematic of monolayer hexagonal boron nitride with a boron vacancy next to a carbon atom"></canvas>
-      <figcaption>
-        <span><i class="dot" style="background:var(--boron)"></i>B</span>
-        <span><i class="dot" style="background:var(--nitrogen)"></i>N</span>
-        <span><i class="dot" style="background:var(--accent)"></i>C</span>
-        <span>V<sub>B</sub>C<sub>B</sub><sup>0</sup> in monolayer hBN (schematic)</span>
-      </figcaption>
-    </figure>
-  </header>
-
-  <div class="ruler" aria-hidden="true">
-    <div class="bar"></div>
-    <div class="ticks"><span style="left:0">400 nm</span><span style="left:33.333%">500</span><span style="left:66.667%">600</span><span style="left:100%">700 nm</span></div>
-  </div>
-
-  <dl class="facts">
-    <div><dt>Publication</dt><dd>First author, <em>2D Materials</em> (2026)</dd></div>
-    <div><dt>Certificate</dt><dd>Quantum Science, Computing &amp; Engineering (in progress)</dd></div>
-    <div><dt>Dean’s List</dt><dd>5 of 6 quarters</dd></div>
-    <div><dt>Degree</dt><dd>Bachelor of Science, expected May 2028</dd></div>
-  </dl>
-
-  <section id="research" aria-labelledby="research-h">
-    <div class="sec-head">
-      <p class="kicker">Research</p>
-      <h2 id="research-h">Spin defects in two-dimensional materials</h2>
-      <p class="sub">Spin-polarized density functional theory on a Linux computing cluster, with Dr. Daniel Hashemi, since June 2026.</p>
-    </div>
-    <div class="research">
-      <article class="paper">
-        <p class="kicker">First-author paper</p>
-        <p class="cite"><b>D. Kim</b> and D. Hashemi, “Spin–strain coupling and direct Stark response of the V<sub>B</sub>C<sub>B</sub><sup>0</sup> center in monolayer hBN,” <em>2D Materials</em> <b>13</b>(4), 045002 (2026). <a href="https://doi.org/10.1088/2053-1583/aea342" target="_blank" rel="noopener">doi:10.1088/2053-1583/aea342 ↗</a></p>
-        <p>Adding a carbon next to a boron vacancy breaks its threefold symmetry and turns the main spin axis into the plane of the sheet. The center responds strongly to strain and very weakly to electric fields, which makes it a candidate strain sensor.</p>
-        <div class="numbers">
-          <div><div class="v">−341.8 MHz/%</div><div class="l">Biaxial strain coupling, d<i>D</i>/d<i>ε</i></div></div>
-          <div><div class="v">≤ 0.1 Hz·cm/V</div><div class="l">Bound on the electric-field (Stark) response</div></div>
-          <div><div class="v">3.471 GHz</div><div class="l">V<sub>B</sub><sup>−</sup> benchmark used to validate the method (HSE06)</div></div>
-        </div>
-      </article>
-      <div class="side">
-        <dl>
-          <div><dt>Under review</dt><dd>One more first-author manuscript and one co-authored manuscript</dd></div>
-          <div><dt>Poster and video</dt><dd>“A quantum strain gauge one atom thick,” Rose-Hulman Homecoming, October 2026</dd></div>
-          <div><dt>Methods</dt><dd>VASP with PBE and HSE06 functionals, zero-field-splitting tensors, strained-lattice relaxations</dd></div>
-          <div><dt>Funding</dt><dd>Rose-Hulman Summer Undergraduate Research Fellowship, 2026</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="work" aria-labelledby="work-h">
-    <div class="sec-head">
-      <p class="kicker">Projects &amp; labs</p>
-      <h2 id="work-h">Pick a skill to see where I used it</h2>
-      <p class="sub">Course labs are team work unless marked individual. Numbers come from the lab notebooks and reports.</p>
-    </div>
-    <div class="filters" id="filters" role="group" aria-label="Filter by skill"></div>
-    <p class="status" id="status" aria-live="polite"></p>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <section id="experience" aria-labelledby="exp-h">
-    <div class="sec-head">
-      <p class="kicker">Experience</p>
-      <h2 id="exp-h">Before and beyond the lab</h2>
-    </div>
-    <ol class="timeline">
-      <li><div class="yr">Jun 2026 – present</div><div><div class="role">Undergraduate Researcher, Computational Quantum Materials</div><div class="org">Rose-Hulman Institute of Technology · Advisor: Dr. Daniel Hashemi</div><p class="what">Took a first-author paper from first calculations to publication in <em>2D Materials</em>.</p></div></li>
-      <li><div class="yr">Apr 2025 – present</div><div><div class="role">English as a Second Language Tutor</div><div class="org">Rose-Hulman Institute of Technology</div><p class="what">More than 50 international students have come to me for English help.</p></div></li>
-      <li><div class="yr">Jun – Aug 2025</div><div><div class="role">Facepay Onboarding Assistant</div><div class="org">TOSS Payments, Seoul · financial technology</div><p class="what">Onboarded 80+ merchants onto a face-payment system with on-site integration and device troubleshooting, staying until each issue was fixed.</p></div></li>
-      <li><div class="yr">Nov 2022 – May 2024</div><div><div class="role">Squad Leader (Sergeant)</div><div class="org">Air-assault battalion, Republic of Korea Army</div><p class="what">Led 12 soldiers through close-quarters battle drills, emergency-response training and 81 mm mortar operations; the squad received a commendation.</p></div></li>
-    </ol>
-    <p class="tools"><b>Tools:</b> Zemax OpticStudio · VASP · Python (NumPy, Matplotlib) · MATLAB · Linux HPC · ThorCam · Logger Pro · SolidWorks (working knowledge)</p>
-  </section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<h1>Dongyeon (Tyler) Kim</h1>
+<p class="line">Optical Engineering, Rose-Hulman Institute of Technology</p>
+<nav aria-label="Sections">
+<ul>
+<li><a href="#research">Research</a></li>
+<li><a href="#publications">Publications</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#cv">CV</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<section id="about" aria-labelledby="h-about">
+<h2 id="h-about">About</h2>
+<div class="prose">
+<p>I am an undergraduate in optical engineering at Rose-Hulman Institute of Technology. I calculate how spin defects in atom-thin boron nitride respond to strain, and I design, build and test optical systems: lenses, spectrometers and interferometers.</p>
+<p>I plan to apply to PhD programs for Fall 2028. My interests are quantum sensing, spin defects in 2D materials, quantum optics and <span class="nowrap">electro-optics</span>.</p>
 </div>
-
-<footer>
-  <div class="wrap">
-    <span class="mail">Email <code id="email">kimd6@rose-hulman.edu</code> <button class="copy" id="copy" type="button">Copy</button></span>
-    <span>Updated November 2026</span>
-  </div>
-</footer>
-
+</section>
+<section id="research" aria-labelledby="h-research">
+<h2 id="h-research">Research</h2>
+<h3>How a spin defect feels strain</h3>
+<div class="prose">
+<p>A missing boron atom in hexagonal boron nitride (hBN) leaves behind electron spins whose resonance frequencies depend on their surroundings. Because the host can be one atom thick, such a defect can sit almost in contact with whatever it is measuring.</p>
+<p>With Prof. Daniel Hashemi, I study what happens when a carbon atom replaces a boron atom next to that vacancy, forming the neutral center <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi mathvariant="normal">B</mi></msub><msubsup><mi>C</mi><mi mathvariant="normal">B</mi><mn>0</mn></msubsup></mrow><annotation encoding="application/x-tex">V_\mathrm{B}C_\mathrm{B}^0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0894em;vertical-align:-0.2753em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4247em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">B</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2753em;"><span></span></span></span></span></span></span></span></span></span>. The carbon breaks the threefold symmetry of the original defect, which splits its zero-field resonances.</p>
+<p>Our density functional theory calculations predict that these frequencies shift strongly when the sheet is stretched: the axial component changes by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>341.8</mn><mtext> </mtext><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">-341.8\ \mathrm{MHz}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">341.8</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">MHz</span></span></span></span></span> per percent of biaxial strain. In the electronic spin&ndash;spin response we computed with the atoms held fixed, we resolved no linear shift from an electric field along the defect’s in-plane axis.</p>
+<p>This makes the center a promising candidate for strain-sensitive spin spectroscopy. It is a prediction: identifying the defect in experiment and reading out its spin optically are the next tests.</p>
+</div>
+<figure class="strain">
+<iframe src="hbn-strain.html" title="Interactive strain cell: a stretched hBN sheet and its three zero-field transition frequencies" loading="lazy" scrolling="auto"></iframe>
+<figcaption><strong>Fig. 1.</strong> Strain cell. The sheet is stretched along both axes (biaxial) or one (zigzag or armchair). The three sliders on the right show the zero-field transition frequencies calculated from the first-order slopes in the paper below.</figcaption>
+</figure>
+</section>
+<section id="publications" aria-labelledby="h-publications">
+<h2 id="h-publications">Publications and presentations</h2>
+<div class="prose">
+<h3>Papers</h3>
+<ol class="pubs">
+<li><strong>Dongyeon (Tyler) Kim</strong> and Daniel Hashemi, “Spin–strain coupling and direct Stark response of the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi mathvariant="normal">B</mi></msub><msubsup><mi>C</mi><mi mathvariant="normal">B</mi><mn>0</mn></msubsup></mrow><annotation encoding="application/x-tex">V_\mathrm{B}C_\mathrm{B}^0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0894em;vertical-align:-0.2753em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4247em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">B</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2753em;"><span></span></span></span></span></span></span></span></span></span> center in monolayer hBN,” <cite>2D Materials</cite> <strong>13</strong>, 045002 (2026).<br><a href="https://doi.org/10.1088/2053-1583/aea342">Paper</a> &middot; <a href="https://doi.org/10.5281/zenodo.21695159">Data</a></li>
+<li><strong>D. Kim</strong>, T. Scharlotta, and D. Hashemi, “Theory of the charge response of the boron-vacancy spin in monolayer hexagonal boron nitride,” submitted to <cite>Physical Review B</cite> (2026).<br><a href="https://arxiv.org/abs/2611.02137">arXiv</a></li>
+</ol>
+<h3>Presentations</h3>
+<ul class="pubs">
+<li><strong>D. Kim</strong> and D. Hashemi, “Spin–strain coupling and direct Stark response of a carbon-related defect in monolayer hBN,” accepted oral presentation, TechConnect World Innovation Conference, Boston, March 2027.</li>
+<li><strong>D. Kim</strong>, “A quantum strain gauge one atom thick,” poster, Rose-Hulman Homecoming, October 2026.</li>
+</ul>
+</div>
+</section>
+<section id="projects" aria-labelledby="h-projects">
+<h2 id="h-projects">Optical design and laboratory work</h2>
+<div class="projects single">
+<h3>Lens design</h3>
+<div class="entries">
+<p><strong>10× microscope objective</strong> (Zemax OpticStudio, 2026). I hand-calculated the first-order design from two cemented achromats, then directed AI-assisted optimization with Claude Code connected to OpticStudio. The on-axis RMS spot fell from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.88</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">5.88\ \mathrm{\mu m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">5.88</span><span class="mspace"> </span><span class="mord"><span class="mord mathnormal">μ</span><span class="mord mathrm">m</span></span></span></span></span> to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.72</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">0.72\ \mathrm{\mu m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0.72</span><span class="mspace"> </span><span class="mord"><span class="mord mathnormal">μ</span><span class="mord mathrm">m</span></span></span></span></span>, inside the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.33</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">1.33\ \mathrm{\mu m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1.33</span><span class="mspace"> </span><span class="mord"><span class="mord mathnormal">μ</span><span class="mord mathrm">m</span></span></span></span></span> Airy radius. I also caught incorrect color correction in one AI-recommended design and checked the final values in OpticStudio.</p>
+<p><strong>Telephoto lens</strong> (Zemax OpticStudio, 2026). A 10-inch, f/5.5 telephoto from two cemented doublets, optimized with AI assistance, that met its RMS spot targets at 0°, 7.07° and 10°.</p>
+<p><strong>Exact ray tracer</strong> (Python, 2026). Exact ray tracing through a BK7 singlet, checked against ray-transfer-matrix theory. I worked out the equations and the results it should reproduce, and used AI tools to help turn them into code, tests and plots. <a href="https://github.com/dongyeonkim-optics/exact-ray-tracing">Code</a></p>
+</div>
+</div>
+<div class="projects">
+<h3>On the bench (teams of two)</h3>
+<div class="entries">
+<p><strong>Camera lens</strong> (Fall 2026). Designed and built a <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32.4</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">32.4\ \mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32.4</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span> two-lens objective for a 1280 × 1024 camera; the measured field of view was within 2% of the design.</p>
+<p><strong>Grating spectrometer</strong> (Fall 2026). Designed and assembled a first-order reflection-grating spectrometer, calibrated to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.335</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">0.335\ \mathrm{nm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.335</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">nm</span></span></span></span></span> per pixel, and used it to measure dye absorption spectra.</p>
+<p><strong>Refractive index of air</strong> (Fall 2026). Measured with a Michelson interferometer and gas cell over 20 runs, and traced a 7.5% offset from the Edlén reference through an error budget.</p>
+<p><strong>Chromatic aberration</strong> (Winter 2026). Measured axial color of a singlet and an achromatic doublet from 400 to 650 nm; the doublet cut the focal shift from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.8</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">3.8\ \mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3.8</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span> to about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">0.4\ \mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span>.</p>
+</div>
+</div>
+</section>
+<section id="experience" aria-labelledby="h-experience">
+<h2 id="h-experience">Experience</h2>
+<ul class="timeline">
+<li><span class="when">Dec 2026 – present</span><span>Modern Physics Grader and Lab Assistant, Rose-Hulman Institute of Technology</span></li>
+<li><span class="when">Jun 2026 – present</span><span>Undergraduate Researcher, Computational Quantum Materials, Rose-Hulman Institute of Technology. Advisor: Prof. Daniel Hashemi</span></li>
+<li><span class="when">Apr 2025 – present</span><span>English as a Second Language Tutor, Rose-Hulman Institute of Technology. Tutored 50+ international students one-on-one.</span></li>
+<li><span class="when">Jun – Aug 2025</span><span>Facepay Onboarding Assistant, TOSS Payments, Seoul</span></li>
+<li><span class="when">Nov 2022 – May 2024</span><span>Squad Leader (Sergeant), VII Corps Air Assault Battalion, Republic of Korea Army. Led and trained a 12-soldier squad.</span></li>
+</ul>
+</section>
+<section id="cv" aria-labelledby="h-cv">
+<h2 id="h-cv">CV</h2>
+<div class="prose">
+<dl class="cv-list">
+<dt>Education</dt>
+<dd>Rose-Hulman Institute of Technology, Bachelor of Science in Optical Engineering, expected May 2028. Certificate in progress: Quantum Science, Computing, and Engineering.</dd>
+<dt>Honors</dt>
+<dd>Dean’s List · Rose-Hulman Summer Undergraduate Research Fellowship (R-SURF), Summer 2026</dd>
+<dt>Skills</dt>
+<dd class="skills"><p>Laboratory: laser alignment, spatial filtering and beam expansion, interferometry, grating spectroscopy, radiometry.</p><p>Optical design: Zemax OpticStudio, SolidWorks.</p><p>Computation: VASP, Python (NumPy, Matplotlib), MATLAB, Linux HPC.</p><p>Languages: English (fluent), Korean (native), Chinese (conversational).</p></dd>
+</dl>
+</div>
+</section>
+<section id="contact" aria-labelledby="h-contact">
+<h2 id="h-contact">Contact</h2>
+<div class="prose">
+<p class="contact">Email: <a href="mailto:qqhqqh03@gmail.com">qqhqqh03@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dongyeon-kim-optics">LinkedIn</a> &middot; <a href="https://github.com/dongyeonkim-optics">GitHub</a></p>
+</div>
+</section>
+</main>
+<footer><p>&copy; 2026 Dongyeon (Tyler) Kim</p></footer>
 <script>
-const SVG = (inner) => `<svg viewBox="0 0 72 44" aria-hidden="true" fill="none">${inner}</svg>`;
-const G = {
-  camera: SVG(`<path d="M2 9 H20 L62 22 M2 22 H62 M2 35 H20 L62 22" stroke="var(--muted)"/>
-    <ellipse cx="20" cy="22" rx="3.2" ry="15" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>
-    <ellipse cx="33" cy="22" rx="2.6" ry="11" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M64 9 V35" stroke="currentColor" stroke-width="2.2"/>`),
-  spectrum: `<div class="g-spec"><span style="left:45.7%"></span></div>`,
-  fringes: `<div class="g-lin"></div>`,
-  rings: SVG([1,2,3,4,5,6,7,8].map(n => `<circle cx="36" cy="22" r="${(4.3*Math.sqrt(n)).toFixed(2)}" stroke="currentColor" stroke-width="1" opacity="${(1 - n*0.08).toFixed(2)}"/>`).join('')),
-  beam: SVG(`<rect x="2" y="27" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M16 31.5 H40 V11 H70" stroke="var(--red)" stroke-width="1.6"/>
-    <path d="M36 35.5 L44 27.5 M36 15 L44 7" stroke="currentColor" stroke-width="2.4"/>`),
-  micro: SVG(`<path d="M2 12 H14 L64 22 M2 32 H14 L64 22 M2 22 H64" stroke="var(--muted)"/>
-    <ellipse cx="13" cy="22" rx="3" ry="13" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M16 9.5 Q19 22 16 34.5 H19.5 V9.5 Z" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>
-    <ellipse cx="33" cy="22" rx="2.6" ry="10" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M35.6 12.5 Q38 22 35.6 31.5 H38.6 V12.5 Z" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>`),
-  tele: SVG(`<path d="M2 9 H16 L34 15 L70 22 M2 35 H16 L34 29 L70 22 M2 22 H70" stroke="var(--muted)"/>
-    <ellipse cx="16" cy="22" rx="3.2" ry="15" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M31 11 Q35 22 31 33 H39 Q35 22 39 11 Z" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>`),
-  raytrace: SVG(`<path d="M6 22 H66 M36 4 V40" stroke="var(--muted)"/>
-    <path d="M8 38 C22 30 30 23 36 22 C42 21 50 14 64 6" stroke="var(--accent)" stroke-width="1.8"/>`),
-  chroma: SVG(`<path d="M2 9 H18 L46 22 M2 35 H18 L46 22 M18 9 L58 22 M18 35 L58 22" stroke="var(--muted)"/>
-    <ellipse cx="18" cy="22" rx="3.2" ry="15" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>
-    <circle cx="46" cy="22" r="2.6" fill="var(--blue)"/><circle cx="52" cy="22" r="2.6" fill="var(--green)"/><circle cx="58" cy="22" r="2.6" fill="var(--red)"/>`),
-  radio: SVG(`<circle cx="32" cy="22" r="17" stroke="var(--accent)" stroke-dasharray="3 3"/>
-    <path d="M4 16 H9 A6 6 0 0 1 9 28 H4 Z" fill="var(--tint)" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M15 22 H62" stroke="var(--muted)"/>`),
-};
-
-const SKILLS = [
-  ['all', 'All'], ['alignment', 'Alignment'], ['interferometry', 'Interferometry'], ['spectroscopy', 'Spectroscopy'],
-  ['lens', 'Lens design'], ['imaging', 'Imaging & contrast'], ['radiometry', 'Radiometry'],
-  ['simulation', 'Simulation & code'], ['analysis', 'Data analysis'],
-];
-
-const WORK = [
-  { glyph: 'camera', meta: ['OE 395', 'Fall 2026', '2-person team'], title: 'Two-lens camera objective',
-    desc: 'Designed a 32.4 mm objective from two plano-convex lenses for a 1280 × 1024 monochrome camera, set F/3, F/6 and F/12 with an iris, and measured contrast with bar targets.',
-    result: 'Half-field 7.64 ± 0.04° (design 7.5°) · EFL 31.8 mm<br>CTF at 16 lp/mm: 0.30 / 0.46 / 0.59 at F/3 / F/6 / F/12, so the lens is aberration-limited',
-    snag: 'The first assembly only focused at close range. Using the 9.2 mm principal-plane gap as the physical spacing narrowed the field to about 7.1°; mounting the second lens first left room to set the back focal length.',
-    tags: ['lens', 'imaging', 'alignment', 'analysis'] },
-  { glyph: 'spectrum', meta: ['OE 395', 'Fall 2026', '2-person team'], title: 'Grating spectrometer for dye absorption',
-    desc: 'Designed and assembled a first-order reflection-grating spectrometer with 50 mm collimator and camera lenses, then measured the absorption of laser dyes.',
-    result: 'Calibration 0.335 nm per pixel<br>Rhodamine absorption peak at 537 ± 8 nm',
-    tags: ['spectroscopy', 'alignment', 'analysis'] },
-  { glyph: 'fringes', meta: ['OE 395', 'Fall 2026', '2-person team'], title: 'Refractive index of air',
-    desc: 'Counted Michelson fringes while air flowed back into an evacuated cell in one arm, over 20 runs from five start pressures, and fit pressure change against fringe count.',
-    result: 'n − 1 = (2.45 ± 0.13) × 10<sup>−4</sup><br>7.5% below the Edlén value of 2.65 × 10<sup>−4</sup>; written up as an SPIE-format report',
-    snag: 'Stepping the pressure 10 kPa at a time failed because the analog gauge could not be read at each pause, so each run became a single valve opening.',
-    tags: ['interferometry', 'analysis'] },
-  { glyph: 'beam', meta: ['OE 395', 'Fall 2026', '2-person team'], title: 'Beam alignment and the speed of light',
-    desc: 'Walked a He-Ne beam level with two kinematic mirrors, built a pinhole spatial filter and a 200 mm collimating lens, and timed a modulated laser-diode beam on an oscilloscope.',
-    result: 'c = 2.89 × 10<sup>8</sup> m/s in air, 3.6% below the accepted value',
-    tags: ['alignment'] },
-  { glyph: 'micro', meta: ['OE 480', 'Fall 2026', 'Individual'], title: '10× microscope objective',
-    desc: 'Hand-calculated the first-order design from two cemented BK7/SF2 achromats, then checked the Zemax-optimized design against the assignment specifications.',
-    result: 'On-axis RMS spot 5.88 → 0.72 µm<br>Inside the 1.33 µm Airy radius',
-    tags: ['lens', 'simulation'] },
-  { glyph: 'tele', meta: ['OE 480', 'Fall 2026', 'Individual'], title: '10-inch f/5.5 telephoto lens',
-    desc: 'Designed a telephoto lens from two cemented doublets to meet focal length, f-number and length targets, then ran a glass-selection study.',
-    result: 'RMS spot 62 / 100 / 148 µm at 0° / 7.07° / 10°<br>Targets 236 / 245 / 283 µm; glass study cut the spot radius 2.7×',
-    tags: ['lens', 'simulation'] },
-  { glyph: 'raytrace', meta: ['Python', 'Feb – Aug 2026', 'Individual'], title: 'Exact ray tracer',
-    desc: 'Exact vector ray tracing for a BK7 singlet: ray–sphere intersection, vector Snell’s law, ray fans and spot diagrams.',
-    result: '9 automated tests<br>Back focal length matches ray-transfer-matrix theory within 2 × 10<sup>−6</sup>',
-    link: ['View code', 'https://github.com/dongyeonkim-optics/exact-ray-tracing'],
-    tags: ['simulation', 'analysis'] },
-  { glyph: 'chroma', meta: ['OE 280', 'Winter 2026', '2-person team'], title: 'Chromatic aberration',
-    desc: 'Measured focal length against wavelength from 400 to 650 nm for a singlet and an achromatic doublet, tracking lateral color with ThorCam centroids.',
-    result: 'Singlet: 3.80 mm axial, 171 µm lateral (R<sup>2</sup> = 0.982)<br>Achromat: about 0.4 mm axial',
-    tags: ['imaging', 'analysis'] },
-  { glyph: 'radio', meta: ['OE 295', 'Spring 2026', '4-person team'], title: 'LED radiometry',
-    desc: 'Mapped LED irradiance against distance (0–30 cm) and angle (±60°) and fit inverse-square and Lambertian models.',
-    result: 'Radiant intensity (4.56 ± 0.07) × 10<sup>−5</sup> W/sr<br>Diffuser half-power width 41–48°, against 120° for an ideal source',
-    tags: ['radiometry', 'analysis'] },
-  { glyph: 'rings', meta: ['PH 292', 'Fall 2025', '3-person team'], title: 'Newton’s rings and Michelson calibration',
-    desc: 'Measured a surface’s radius of curvature from Newton’s rings and calibrated a piezo-driven Michelson mirror.',
-    result: 'R = 65 ± 1.9 m<br>Recovered laser wavelengths near 630 and 527 nm',
-    tags: ['interferometry'] },
-];
-
-const label = Object.fromEntries(SKILLS);
-const cardsEl = document.getElementById('cards');
-cardsEl.innerHTML = WORK.map(w => `
-  <article class="card" data-tags="${w.tags.join(' ')}">
-    <div class="card-top">
-      <div class="meta">${w.meta.map(m => `<span>${m}</span>`).join('')}</div>
-      <div class="glyph">${G[w.glyph]}</div>
-    </div>
-    <h3>${w.title}</h3>
-    <p class="desc">${w.desc}</p>
-    <div class="result">${w.result}</div>
-    ${w.snag ? `<p class="snag"><b>What went wrong:</b> ${w.snag}</p>` : ''}
-    <div class="card-foot">
-      <ul class="tags">${w.tags.map(t => `<li>${label[t]}</li>`).join('')}</ul>
-      ${w.link ? `<a href="${w.link[1]}" target="_blank" rel="noopener">${w.link[0]} ↗</a>` : ''}
-    </div>
-  </article>`).join('');
-
-const cards = [...cardsEl.children];
-const filtersEl = document.getElementById('filters');
-const statusEl = document.getElementById('status');
-filtersEl.innerHTML = SKILLS.map(([id, name]) => {
-  const n = id === 'all' ? WORK.length : WORK.filter(w => w.tags.includes(id)).length;
-  return `<button class="chip" type="button" id="chip-${id}" data-skill="${id}" aria-pressed="${id === 'all'}">${name}<span class="n">${n}</span></button>`;
-}).join('');
-
-function applyFilter(skill) {
-  let shown = 0;
-  cards.forEach(c => { const on = skill === 'all' || c.dataset.tags.split(' ').includes(skill); c.hidden = !on; if (on) shown++; });
-  filtersEl.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.skill === skill)));
-  statusEl.textContent = skill === 'all' ? `${WORK.length} projects and labs` : `${shown} of ${WORK.length} use ${label[skill].toLowerCase()}`;
-  try { localStorage.setItem('skill', skill); } catch (e) {}
-}
-filtersEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) applyFilter(b.dataset.skill); });
-let saved = 'all';
-try { saved = localStorage.getItem('skill') || 'all'; } catch (e) {}
-applyFilter(label[saved] ? saved : 'all');
-
-document.getElementById('copy').addEventListener('click', async (e) => {
-  const btn = e.currentTarget, text = document.getElementById('email').textContent;
-  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
-  catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
-  setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
-});
-
-// hBN lattice: B on sublattice A, N on sublattice B; one B site removed (vacancy), a second-neighbor B site replaced by C
-const canvas = document.getElementById('lattice');
-function drawLattice() {
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  if (!w || !h) return;
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-  const css = getComputedStyle(document.documentElement);
-  const col = k => css.getPropertyValue(k).trim();
-  const a = Math.max(16, Math.min(30, w / 13));
-  const s3 = Math.sqrt(3);
-  const sites = [];
-  const rows = Math.ceil(h / (1.5 * a)) + 4, cols = Math.ceil(w / (s3 * a)) + 4;
-  for (let j = -2; j < rows; j++) for (let i = -2; i < cols; i++) {
-    sites.push({ x: (i + (((j % 2) + 2) % 2) * 0.5) * s3 * a, y: j * 1.5 * a });
+// Fit the figure frame to its content; the CSS heights are the fallback without JS.
+(function () {
+  var frame = document.querySelector(".strain iframe");
+  var observer;
+  function watch() {
+    var doc;
+    try { doc = frame.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.body || !doc.querySelector(".iso-page")) return;
+    var page = doc.querySelector(".iso-page");
+    function fit() { frame.style.height = Math.ceil(page.getBoundingClientRect().height) + "px"; }
+    if (observer) observer.disconnect();
+    if (window.ResizeObserver) { observer = new ResizeObserver(fit); observer.observe(page); }
+    fit();
   }
-  let vac = sites[0], best = Infinity;
-  for (const s of sites) { const d = (s.x - w * 0.5) ** 2 + (s.y - h * 0.46) ** 2; if (d < best) { best = d; vac = s; } }
-  const carbon = { x: vac.x + s3 * a, y: vac.y };
-  const nbr = [[0, a], [-s3 / 2 * a, -a / 2], [s3 / 2 * a, -a / 2]];
-  const same = (p, q) => Math.abs(p.x - q.x) < 0.5 && Math.abs(p.y - q.y) < 0.5;
-
-  ctx.strokeStyle = col('--line'); ctx.lineWidth = Math.max(1.5, a * 0.09); ctx.lineCap = 'round';
-  ctx.beginPath();
-  for (const s of sites) { if (same(s, vac)) continue; for (const [dx, dy] of nbr) { ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + dx, s.y + dy); } }
-  ctx.stroke();
-
-  const dot = (x, y, r, fill) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); };
-  for (const s of sites) dot(s.x, s.y + a, a * 0.24, col('--nitrogen'));
-  for (const s of sites) { if (same(s, vac) || same(s, carbon)) continue; dot(s.x, s.y, a * 0.19, col('--boron')); }
-
-  dot(carbon.x, carbon.y, a * 0.5, col('--accent-soft'));
-  dot(carbon.x, carbon.y, a * 0.27, col('--accent'));
-  ctx.setLineDash([3, 3]); ctx.strokeStyle = col('--accent'); ctx.lineWidth = 1.4;
-  ctx.beginPath(); ctx.arc(vac.x, vac.y, a * 0.3, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-
-  ctx.fillStyle = col('--accent');
-  ctx.font = `500 ${Math.round(a * 0.42)}px "IBM Plex Mono", ui-monospace, monospace`;
-  ctx.textAlign = 'center';
-  ctx.fillText('V', vac.x - a * 0.12, vac.y - a * 0.55);
-  ctx.font = `500 ${Math.round(a * 0.3)}px "IBM Plex Mono", ui-monospace, monospace`;
-  ctx.fillText('B', vac.x + a * 0.18, vac.y - a * 0.45);
-  ctx.font = `500 ${Math.round(a * 0.42)}px "IBM Plex Mono", ui-monospace, monospace`;
-  ctx.fillText('C', carbon.x, carbon.y - a * 0.62);
-}
-drawLattice();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLattice);
-if (window.ResizeObserver) new ResizeObserver(drawLattice).observe(canvas); else window.addEventListener('resize', drawLattice);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawLattice);
-new MutationObserver(drawLattice).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  frame.addEventListener("load", watch);
+  watch();
+})();
 </script>
-
 </body>
 </html>
