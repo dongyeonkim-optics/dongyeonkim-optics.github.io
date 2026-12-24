@@ -1,16 +1,8 @@
 // Joins the scenes: loads bench, sensing and close when they come near, drives them from the
 // scroll position, and lays each dark seam over the scene before it.
-const html = document.documentElement;
-const DARK = '#000', PAPER = '#ecebe5';
-const step = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+import { DARK, PAPER, airEdge } from './edge.js';
 
-// The colour along the bottom edge of the air scene: its iris (see air/draw.js) has passed that
-// edge while the circle's radius is under half the height.
-function airEdge(u, W, H) {
-  if (u >= 7.7) return step(7.7, 8, u) * (Math.hypot(W, H) / 2 + 4) > H / 2 ? PAPER : DARK;
-  const far = Math.hypot(W, H) / 2 + 40, t = step(0.12, 0.98, u);
-  return t > 0 && far * Math.pow(5.5 / far, Math.pow(t, 0.92)) < H / 2 ? DARK : PAPER;
-}
+const html = document.documentElement;
 
 const PARTS = [
   { root: '.part-bench', stage: '.pb-stage', on: 'is-live', src: './bench/scene.js', overlap: true,
@@ -25,6 +17,8 @@ function start() {
   if (!html.classList.contains('live')) return;
   const clamp = (x) => Math.max(0, Math.min(1, x));
   let queued = 0;
+  // Pinned stages sit under the navigation bar; a viewport of scroll is still the whole window.
+  const bar = document.querySelector('.part-nav');
 
   const parts = PARTS.map((spec) => {
     const root = document.querySelector(spec.root);
@@ -33,11 +27,11 @@ function start() {
 
   const place = (p) => {
     const top = p.root.getBoundingClientRect().top;
-    const H = (p.viewport ? window.innerHeight : p.stageEl.clientHeight) || window.innerHeight;
+    const H = (p.viewport ? window.innerHeight : p.stageEl.clientHeight + bar.offsetHeight) || window.innerHeight;
     // Seams that lie over the previous scene stay invisible until both sides match.
     if (p.overlap || p.fade) {
       const a = p.root.classList.contains('static') ? 1
-        : p.overlap ? (top <= 1 ? 1 : 0) : clamp((0.3 * H - top) / (0.25 * H));
+        : p.overlap ? (top <= bar.offsetHeight + 1 ? 1 : 0) : clamp((0.3 * H - top) / (0.25 * H));
       p.root.style.opacity = a >= 1 ? '' : a.toFixed(3);
       p.root.style.pointerEvents = a >= 1 ? '' : 'none';
     }
