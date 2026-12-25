@@ -20,11 +20,11 @@ const rgb = (c) => (c[0] === '#'
 
 // The opening ends in light spreading from the focus (see the #bloom gradient in scene 1).
 const STOPS = [[0.55, 236, 235, 229, 1], [0.74, 226, 250, 214, 0.82], [1, 172, 242, 130, 0.36], [1.45, 120, 220, 80, 0.1], [2.1, 120, 220, 80, 0]];
-function lensTop() {
+function lensTop(x, y) {
   const done = Number(sheet.style.opacity) || 0, on = Number(bloom.style.opacity) || 0;
   if (!on && !done) return DARK;
   const px = (name) => parseFloat(bloom.style.getPropertyValue(name)) || 0;
-  const r = px('--r') || 1, d = Math.hypot(stage.clientWidth / 2 - px('--x'), px('--y')) / r;
+  const r = px('--r') || 1, d = Math.hypot(x - px('--x'), y - bar.offsetHeight - px('--y')) / r;
   let i = STOPS.findIndex((s) => d <= s[0]);
   if (i < 0) i = STOPS.length - 1;
   const [p, q] = [STOPS[Math.max(0, i - 1)], STOPS[i]];
@@ -37,8 +37,8 @@ function lensTop() {
   return `rgb(${lit.join(', ')})`;
 }
 
-// What is on screen just below the bar.
-function under(y) {
+// What is on screen at height y (by default asked just below the bar).
+export function under(y, x = window.innerWidth / 2) {
   if (top(page) <= y) return PAPER;
   if (top(close) <= y && Number(close.style.opacity || 1) > 0.5) return DARK;
   if (top(hbn) <= y) return (moving(hbn, 'live') && hbnStage.style.backgroundColor) || PAPER;
@@ -48,7 +48,7 @@ function under(y) {
     const H = benchStage.clientHeight;
     return airEdge(Math.max(0, -top(bench) / (H + bar.offsetHeight)), benchStage.clientWidth, H);
   }
-  return html.classList.contains('live') ? lensTop() : DARK;
+  return html.classList.contains('live') ? lensTop(x, y) : DARK;
 }
 
 function current(edge) {
