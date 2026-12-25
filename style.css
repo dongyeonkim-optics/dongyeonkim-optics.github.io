@@ -462,7 +462,32 @@ html:not(.live) { scroll-padding-top: var(--nav); }
   .part-hbn.live .hbn-ruler svg { height: 92px; }
 }
 
+/* ---------- the scroll cue ---------- */
+.cue { position: fixed; z-index: 9; right: max(4px, env(safe-area-inset-right, 0px)); bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 0.35em; padding: 0 10px;
+  background: none; border: 0; cursor: pointer; color: #ece7dc; font: 400 1rem/1 'STIX Two Text', 'Times New Roman', serif; }
+.cue svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; animation: cue-down 1.1s ease-in-out infinite alternate; }
+@keyframes cue-down { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+.cue:not(.opening) .cue-words { display: none; }
+.cue:not(.opening) { padding: 0; }
+.cue.gone { visibility: hidden; }
+.cue:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
+.cue-link { text-align: right; padding: 0 var(--edge) 24px; }
+.cue-link a { display: inline-block; min-height: 44px; padding-block: 11px; color: inherit; }
+/* Where the side margin is narrower than the arrow, these give it room. */
+.has-cue .part-bench .pb-page { padding-right: max(var(--pb-edge), 52px); }
+@media (min-aspect-ratio: 85/100) { .has-cue .part-hbn.live .hbn-ruler { right: max(var(--edge), 52px); } }
+@media (min-width: 501px) and (max-width: 740px) { html.has-cue:not(.live) main figure { margin-right: 52px; } }
+/* Phones have no side margin to hold the arrow, so flowing text leaves it a gutter. */
+@media (max-width: 500px) {
+  .cue svg { width: 20px; height: 20px; }
+  .has-cue .part-hbn.live .hbn-beat .small { padding-right: 24px; }
+  html.has-cue:not(.live) main :is(p, li, h1, h2, h3, figure) { margin-right: 30px; }
+}
+
 @media print {
+  .cue, .cue-link { display: none; }
   :root { color-scheme: light; }
   .part-close .masthead .resume { display: none; }
   html, body { background: #fff; }
