@@ -8,7 +8,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 export const LENGTH = 8.2;
 
-const WINDOWS = {
+export const WINDOWS = {
   sheet: [-2, -1, 0.72, 0.98],
   defect: [2.3, 2.55, 3.62, 3.8],
   stretch: [3.82, 4.02, 4.98, 5.14],
