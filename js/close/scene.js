@@ -87,6 +87,7 @@ export function create(root) {
       const a = visibility(u, WINDOWS[i]);
       el.style.opacity = a.toFixed(3);
       el.classList.toggle('off', a < 0.5);
+      el.style.translate = `0 ${((1 - a) * 18).toFixed(1)}px`;
     });
     if (beats[0]) beats[0].style.setProperty('--head', `${(headAt(u) * W - box[0]).toFixed(1)}px`);
   };
