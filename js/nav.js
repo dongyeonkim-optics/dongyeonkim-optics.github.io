@@ -5,7 +5,7 @@ import { DARK, PAPER, airEdge } from './edge.js';
 const html = document.documentElement;
 const $ = (s) => document.querySelector(s);
 const bar = $('.part-nav');
-const links = new Map([...bar.querySelectorAll('a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
+const links = new Map([...bar.querySelectorAll('ul a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
 const lens = $('.part-lens'), bench = $('.part-bench'), hbn = $('.part-hbn'), close = $('.part-close');
 const stage = lens.querySelector('.stage'), bloom = $('#bloom'), sheet = $('#paper');
 const benchStage = bench.querySelector('.pb-stage'), benchPage = bench.querySelector('.pb-page');
@@ -67,11 +67,13 @@ function update() {
   if (colour !== shown) {
     shown = colour;
     const [r, g, b] = rgb(colour);
-    bar.style.backgroundColor = colour;
+    bar.style.setProperty('--bar', colour);
     // Whichever ink stands out more against this backing.
     const lin = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
     bar.style.color = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.18 ? '#131311' : '#ece7dc';
+    bar.style.setProperty('--ink-bar', bar.style.color);
   }
+  bar.classList.toggle('see', top(page) <= 0 || (top(benchPage) <= 0 && top(hbn) > edge));
   const now = current(edge);
   if (now !== marked) {
     links.get(marked)?.removeAttribute('aria-current');

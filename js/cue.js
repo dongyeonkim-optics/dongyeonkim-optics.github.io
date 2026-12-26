@@ -26,6 +26,14 @@ const settled = ([, b, c], length) => { const from = Math.max(0, b); return from
 const scene = (el, windows, length, unit) => windows.map((w) => () => top(el) + settled(w, length) * unit());
 
 /** Stops through ordinary flowing content: each one brings the first block not yet fully seen to the top. */
+/** The camera scene: the open iris and the closed one; phones also stop half way. */
+function camera() {
+  const track = bench.querySelector('.pb-cam-track'), pin = bench.querySelector('.pb-cam');
+  if (!bench.classList.contains('is-cam')) return [];
+  return (window.innerWidth <= 500 ? [0, 0.5, 1] : [0, 1])
+    .map((p) => () => top(track) - bar.offsetHeight + p * (track.offsetHeight - pin.offsetHeight));
+}
+
 function pages(box, end, room = 80 / window.innerHeight) {
   const seen = window.innerHeight - bar.offsetHeight - 8;
   const origin = top(box);
@@ -51,6 +59,15 @@ function pages(box, end, room = 80 / window.innerHeight) {
       const w = words.find((t) => t.a >= y + bar.offsetHeight);
       if (w) y = Math.max(y, w.b - window.innerHeight + 16);
     }
+    // On a narrow screen the cards are as wide as the arrow's corner: no stop leaves a picture card under it.
+    if (window.innerWidth <= 800) {
+      for (const el of box.querySelectorAll('.pb-page figure')) {
+        const r = el.getBoundingClientRect(), a = r.top + window.scrollY - origin, b = r.bottom + window.scrollY - origin;
+        if (!r.height || b <= y + window.innerHeight - 52 || a >= y + window.innerHeight) continue;
+        const before = a - window.innerHeight; // the card starts just below the screen
+        y = before >= at + 80 ? before : b - window.innerHeight + 56; // or ends above the arrow
+      }
+    }
     at = y;
     if (end !== undefined && origin + at >= end() - room * window.innerHeight) break;
     out.push(at);
@@ -67,7 +84,7 @@ function stops() {
       .map(([, w]) => () => top(story) + settled(w, 7) / 7 * (story.offsetHeight - stage.offsetHeight)));
     if (moving(bench, 'is-live')) {
       const view = () => bench.querySelector('.pb-stage').clientHeight + bar.offsetHeight;
-      list.push(...scene(bench, Object.values(BENCH), BENCH_LENGTH, view), ...pages(bench.querySelector('.pb-page'), () => top(hbn), 0.6));
+      list.push(...scene(bench, Object.values(BENCH), BENCH_LENGTH, view), ...camera(), ...pages(bench.querySelector('.pb-end'), () => top(hbn), 0.6));
     } else list.push(...pages(bench, () => top(hbn)));
     if (moving(hbn, 'live')) list.push(...scene(hbn, Object.values(HBN), HBN_LENGTH, () => hbn.querySelector('.hbn-stage').clientHeight + bar.offsetHeight));
     else list.push(...pages(hbn, () => top(close)));

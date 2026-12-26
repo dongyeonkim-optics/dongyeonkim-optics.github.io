@@ -91,6 +91,7 @@ function start() {
       const a = visibility(u, WINDOWS[name]);
       el.style.opacity = a.toFixed(3);
       el.classList.toggle('off', a < 0.5);
+      el.style.translate = `0 ${((1 - a) * 18).toFixed(1)}px`;
     }
 
     const ia = insetAlpha(u);

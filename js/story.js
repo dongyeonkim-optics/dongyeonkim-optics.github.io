@@ -8,7 +8,7 @@ export const mix = (a, b, t) => a + (b - a) * t;
 
 /** Text visibility per beat: [fade in from, fully in, fully out from, gone]. */
 export const WINDOWS = {
-  name: [-1, -0.5, 1.15, 1.45],
+  name: [-1, -0.5, 0.35, 0.5],
   tag: [-1, -0.5, 0.35, 0.5],
   statement: [0.5, 0.68, 1.15, 1.45],
   why: [1.78, 2.0, 2.3, 2.45],
@@ -37,11 +37,13 @@ export function framing(u, W, H) {
   const move = ss(1.15, 1.9, u);
   let a, b;
   if (isTall(W, H)) {
-    a = { fx: 0.91 * W, fy: 0.325 * H, k: W / 42, th: 0 };
+    // on a phone the drawing sits close over the words, and moves down once the name has left
+    const phone = W <= 500;
+    a = { fx: (phone ? 0.92 : 0.91) * W, fy: (phone ? mix(H < 720 ? 0.325 : 0.345, 0.46, ss(0.36, 0.68, u)) : 0.27) * H, k: W / (phone ? 33.5 : 36), th: 0 };
     b = { fx: 0.36 * W, fy: 0.55 * H, k: Math.min((H * 0.52) / 33, (W * 0.36) / 4.5), th: Math.PI / 2 };
   } else {
-    a = { fx: 0.87 * W, fy: 0.385 * H, k: Math.min(W / 43, (H * 0.42) / 9), th: 0 };
-    b = { fx: 0.81 * W, fy: 0.39 * H, k: Math.min(W / 38.5, (H * 0.44) / 8.6), th: 0 };
+    a = { fx: 0.86 * W, fy: (H < 420 ? 0.23 : 0.32) * H, k: Math.min(W / 40, (H * (H < 420 ? 0.34 : 0.5)) / 9), th: 0 };
+    b = { fx: 0.81 * W, fy: (H < 420 ? 0.25 : 0.355) * H, k: Math.min(W / 37, (H * (H < 420 ? 0.4 : 0.49)) / 8.6), th: 0 };
   }
   // Interpolate where the middle of the instrument sits (not the focus), so it turns in place.
   const HALF = 15 * 0.956; // mm on screen from the focus back to the middle
