@@ -58,7 +58,7 @@ function camera(u, W, H, pointer) {
     at(DET, 0, 0.3, 0.4), at(DET, 0, TABLE, 0.6), at(PUMP, 0.8, 1.45), at(IRIS1, 0, 0.9)].map((p) => flat(p, b1));
   const xs = keys.map((p) => p[0]), ys = keys.map((p) => p[1]);
   const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-  const area = tall ? [16, H * 0.035, W - 16, H * 0.665] : [W * 0.05, H * 0.04, W * 0.95, H * (isShort(W, H) ? 0.6 : 0.72)];
+  const area = tall ? [16, H * 0.035, W - 16, H * 0.59] : [W * 0.05, H * 0.04, W * 0.95, H * (isShort(W, H) ? 0.56 : 0.66)];
   const z1 = Math.min((area[2] - area[0]) / (box[2] - box[0]), (area[3] - area[1]) / (box[3] - box[1]));
   const a1 = [(area[0] + area[2]) / 2 - (z1 * (box[0] + box[2])) / 2, (area[1] + area[3]) / 2 - (z1 * (box[1] + box[3])) / 2];
   const z0 = Math.min(W, H) * 0.55;
@@ -333,15 +333,15 @@ function beam(p, cam, u, W, H) {
 // --- fringes ---
 const LAYOUT = (W, H) => {
   if (isTall(W, H)) {
-    const R = Math.min(W * 0.4, H * 0.165);
-    return { c: [W / 2, H * 0.045 + R], R, dial: [W * 0.23, H * 0.44, Math.min(44, H * 0.05)], count: [W * 0.66, H * 0.44], trace: [24, H * 0.567, W - 24, H * 0.665] };
+    const R = Math.min(W * 0.37, H * 0.145);
+    return { c: [W / 2, H * 0.045 + R], R, dial: [W * 0.23, H * 0.38, Math.min(40, H * 0.044)], count: [W * 0.66, H * 0.385], trace: [24, H * 0.505, W - 24, H * 0.59] };
   }
   const short = isShort(W, H);
-  const R = Math.min(W * 0.21, H * (short ? 0.29 : 0.34));
+  const R = Math.min(W * 0.21, H * (short ? 0.27 : 0.3));
   return {
-    c: [W * 0.27, short ? H * 0.32 : H * 0.39], R,
+    c: [W * 0.28, short ? H * 0.3 : H * 0.35], R,
     dial: [W * 0.57, H * (short ? 0.16 : 0.2), Math.min(H * (short ? 0.085 : 0.095), 84)], count: [W * 0.76, H * (short ? 0.17 : 0.2)],
-    trace: [W * 0.52, H * (short ? 0.45 : 0.37), W * 0.94, H * (short ? 0.64 : 0.67)],
+    trace: [W * 0.52, H * (short ? 0.45 : 0.39), W * 0.93, H * (short ? 0.6 : 0.62)],
   };
 };
 
@@ -429,7 +429,7 @@ function plot(p, u, W, H) {
   if (a <= 0) return;
   const size = textSize(W, H) * (tall || short ? 1.05 : 1.2);
   const x0 = tall ? 54 : W * 0.22, x1 = tall ? W - 20 : W * 0.8;
-  const y0 = tall ? H * 0.11 : H * (short ? 0.07 : 0.09), y1 = tall ? H * 0.56 : H * (short ? 0.53 : 0.64);
+  const y0 = tall ? H * 0.09 : H * (short ? 0.07 : 0.09), y1 = tall ? H * 0.49 : H * (short ? 0.45 : 0.55);
   const NMAX = 34, PMAX = 56;
   const X = (n) => x0 + (n / NMAX) * (x1 - x0), Y = (dp) => y1 - (dp / PMAX) * (y1 - y0);
   p.line([[x0, y0], [x0, y1], [x1, y1]], [120, 116, 106], 1.2, a);
