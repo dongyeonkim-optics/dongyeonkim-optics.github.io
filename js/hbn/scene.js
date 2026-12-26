@@ -125,7 +125,7 @@ export function create(root) {
     // while the lattice resolves, it does so from the middle outward, with a soft rim
     const lens = side > 0 ? 1e5 : Math.max(Math.min(72, reach) * ppa, grain > 0 ? Math.max(W, H) * 0.66 : 0);
     D.vignette(g, W, H, cx, cy, Math.min(L.rx + wide * W * 3, lens), Math.min(L.ry + wide * H * 3, lens * mix(1, 0.72, wide)), mix(0.7, 0.12, wide));
-    D.drawSheet(g, P, ink * (1 - ss(14, 30, ppa)), 1);
+    D.drawSheet(g, P, ink * (1 - ss(14, 30, ppa)) * (1 - ss(0, 0.3, side)), 1);
 
     const size = L.tall ? 15 : 18;
     D.drawPull(g, P, eps, ss(3.95, 4.15, u) * (1 - ss(5.9, 6.05, u)) * room, L.tall ? [-3.6, 4.9] : undefined, L.tall ? 0.6 : 1);
@@ -154,9 +154,9 @@ export function create(root) {
     }
 
     // a scale bar that counts down, without steps, for the whole fall
-    const bar = (1 - ss(2.55, 2.9, u)) * ink;
+    const bar = (1 - ss(2.05, 2.3, u)) * ink;
     if (bar > 0) {
-      const len = L.tall ? 130 : 200, x = L.tall ? 22 : L.edge, y = H * (L.tall ? 0.94 : 0.9);
+      const len = L.tall ? 130 : 200, x = L.tall ? 22 : L.edge, y = H * (L.tall ? 0.62 : 0.68);
       const nm = len / ppa / 10;
       // the halo takes the colour under the bar: the sheet's tone while the sheet is there
       const under = mixHex(D.PAPER, '#dbdad3', ss(0.9, 1.15, u) * (1 - ss(1.9, 2.15, u)));
@@ -173,6 +173,7 @@ export function create(root) {
       const a = visibility(u, WINDOWS[name]);
       el.style.opacity = a.toFixed(3);
       el.classList.toggle('off', a < 0.5);
+      el.style.translate = `0 ${((1 - a) * 18).toFixed(1)}px`;
     }
     const ra = ss(3.78, 3.98, u) * (1 - ss(5.94, 6.08, u));
     const ga = ss(5.22, 5.42, u) * (1 - ss(5.9, 6.04, u));
