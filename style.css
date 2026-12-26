@@ -555,8 +555,12 @@ html:not(.live) { scroll-padding-top: var(--nav); }
 .live .part-lens h1.name { --name-top: 57%; top: var(--name-top); bottom: auto; padding: 0; width: fit-content; max-width: calc(100% - 2 * var(--edge)); font-size: var(--t-title); white-space: nowrap; }
 .live .part-lens .tag { top: calc(57% + var(--t-title) * 1.16); bottom: auto; }
 .live .part-lens .tag .sup, .live .part-lens p.tag { font-size: var(--t-sup); line-height: 1.38; color: var(--dim-dark); text-wrap: balance; }
-.part-lens .tag .cv { display: block; margin-top: var(--s3); }
+.part-lens .tag .who { display: block; margin-top: var(--s2); font-size: max(var(--t-note), calc(var(--t-sup) * 0.78)); line-height: 1.4; color: var(--note-dark); }
+.part-lens .who .nowrap { white-space: nowrap; }
+@media (max-width: 640px) { .part-lens .who .nowrap { display: block; } .part-lens .who .sep { display: none; } }
+.part-lens .tag .cv { display: flex; justify-content: center; gap: 12px; margin-top: var(--s3); }
 .part-lens .tag .cv a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.5em; border-radius: 99px; background: var(--ink); color: #000; font-size: 1rem; text-decoration: none; }
+.part-lens .tag .cv a.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(236 231 220 / 0.45); }
 .part-lens .tag .cv a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* sensing: a column of words beside the drawing */
@@ -722,4 +726,31 @@ html.has-cue:not(.live) main .part-bench .pb-page :is(.pb-text, .pb-lead) { padd
   .part-nav { font-size: 0.8125rem; padding-inline: 8px; }
   .part-nav ul { column-gap: 0.15rem; }
   .part-nav a.cv { padding-inline: 0.45em; }
+}
+
+/* ---------- papers: a plain line, and a small drawing beside each ---------- */
+.part-close .who-print { display: none; }
+.part-close .papers li { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem; column-gap: 1.5rem; align-items: start; }
+.part-close .papers li + li { margin-top: 2.2rem; }
+.part-close .papers .say { margin-top: 0.55rem; }
+.part-close .papers .art { margin: 0; }
+.part-close .papers .art svg { display: block; width: 100%; height: auto; }
+.part-close .papers .art text { font-family: inherit; }
+.part-close .papers .art figcaption { margin-top: 0.3rem; text-align: center; font-size: var(--t-note); color: var(--soft); }
+@media screen and (max-width: 640px) {
+  .part-close .papers li { grid-template-columns: minmax(0, 1fr); }
+  .part-close .papers .art { width: min(13rem, 100%); margin: 0.9rem auto 0; }
+}
+@media print {
+  .part-close .masthead .role { display: none; }
+  .part-close .who-print { display: block; }
+  .part-close .who-print .nowrap { white-space: nowrap; }
+  .part-close .papers li { grid-template-columns: minmax(0, 1fr) 28mm; column-gap: 4mm; }
+  /* The added lines and drawings still leave one page. */
+  .part-close, .live .part-close:not(.static) { font-size: 9.5pt; line-height: 1.26; }
+  .part-close .page .group { margin-top: 6pt; }
+  .part-close .page .masthead h2 { font-size: 18pt; }
+  .part-close .papers li + li { margin-top: 4pt; }
+  .part-close .papers .say { margin-top: 1.5pt; }
+  .part-close .papers .art figcaption { margin-top: 0; font-size: 7.5pt; }
 }
